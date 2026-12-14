@@ -52,3 +52,17 @@ Chatbot web feito com Streamlit e a API do Google Gemini, com histórico de conv
 - `main.py` — aplicação Streamlit e integração com o Gemini
 - `chat_layout.py` — layout/estilo do chat
 - `requirements.txt` — dependências do projeto
+
+## Testes
+
+```bash
+pip install pytest ruff
+python -m pytest
+ruff check .
+```
+
+## Segurança
+
+- O arquivo real `.streamlit/secrets.toml` está no `.gitignore` e nunca deve ser commitado.
+- Mensagens do usuário são escapadas antes de ir para o HTML do chat.
+- Entradas acima de 4.000 caracteres são recusadas para controlar custo e abuso da API.
