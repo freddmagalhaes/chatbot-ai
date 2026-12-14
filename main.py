@@ -1,9 +1,11 @@
+import html
 import time
 import streamlit as st
 from google import genai
 from google.genai.errors import ServerError
 
 from chat_layout import apply_stile_chat
+from validacao import validar_prompt
 
 
 st.set_page_config(page_title="Chatbot de IA", page_icon="🤖")
@@ -19,7 +21,7 @@ def mostrar_historico():
     for role, msg in st.session_state.historico:
         if role == "user":
             with st.chat_message("user"):
-                st.markdown(f"<div style='padding: 0.2rem 0.1rem;'>{msg}</div>", unsafe_allow_html=True)
+                st.markdown(f"<div style='padding: 0.2rem 0.1rem;'>{html.escape(msg)}</div>", unsafe_allow_html=True)
         else:
             with st.chat_message("assistant"):
                 st.markdown(msg)
@@ -61,7 +63,7 @@ def responder_gemini(chat, prompt: str) -> str:
             time.sleep(2 ** tentativa)
 
         except Exception as e:
-            raise RuntimeError(f"Erro ao consultar o Gemini: {e}")
+            raise RuntimeError("Erro ao consultar o Gemini. Tente novamente em alguns instantes.") from e
 
     raise RuntimeError("Não foi possível obter resposta do Gemini.")
 
@@ -92,7 +94,11 @@ if st.sidebar.button("Nova conversa", use_container_width=True):
 prompt = st.chat_input("Digite sua mensagem:")
 
 if prompt:
-    st.chat_message("user").markdown(f"<div style='padding: 0.2rem 0.1rem;'>{prompt}</div>", unsafe_allow_html=True)
+    erro_validacao = validar_prompt(prompt)
+    if erro_validacao:
+        st.error(erro_validacao)
+        st.stop()
+    st.chat_message("user").markdown(f"<div style='padding: 0.2rem 0.1rem;'>{html.escape(prompt)}</div>", unsafe_allow_html=True)
     st.session_state.historico.append(("user", prompt))
 
     try:

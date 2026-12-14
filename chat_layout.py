@@ -6,19 +6,20 @@ def apply_stile_chat():
         """
         <style>
             :root {
-                --bg-dark: #0b1020;
-                --bg-panel: #121a2b;
-                --bg-panel-strong: #1b2438;
-                --user-bubble: #1d4ed8;
-                --assistant-bubble: #1f2937;
-                --border: rgba(148, 163, 184, 0.2);
-                --text: #e5eefb;
-                --muted: #9fb3d1;
-                --accent: #7dd3fc;
+                --bg-dark: #0B1220;
+                --bg-panel: #111827;
+                --bg-panel-strong: #1E293B;
+                --user-bubble: #2563EB;
+                --assistant-bubble: #111827;
+                --border: #1E293B;
+                --text: #F1F5F9;
+                --muted: #94A3B8;
+                --accent: #60A5FA;
                 --success: #22c55e;
             }
 
             .stApp {
+                font-family: Inter, -apple-system, 'Segoe UI', Roboto, sans-serif;
                 background: radial-gradient(circle at top, #13233d 0%, var(--bg-dark) 42%, #090d16 100%);
                 color: var(--text);
             }
